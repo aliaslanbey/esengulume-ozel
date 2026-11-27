@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sevgili Esengülüm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yes-pad-y: 14px;
+      --yes-pad-x: 30px;
+      --yes-font: 1.04rem;
+      --big-yes-pad-y: 16px;
+      --big-yes-pad-x: 36px;
+      --big-yes-font: 1.16rem;
+      --big-yes-gap: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff7eb3 0%, #9ad0ff 52%, #e8c5ff 100%);
+      background-attachment: fixed;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 44px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(28px) scale(0.97);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0s linear 0.8s;
+      z-index: 1;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0s linear 0s;
+      z-index: 2;
+    }
+
+    #screen-1 {
+      background: linear-gradient(145deg, #ff85b8 0%, #a6d8ff 55%, #f3d1ff 100%);
+    }
+
+    #screen-2, #screen-4, #screen-6 {
+      background: linear-gradient(155deg, #ff94c2 0%, #bfe4ff 55%, #ebd4ff 100%);
+    }
+
+    .bg-photo-screen {
+      background: #1b1220;
+    }
+
+    .bg-photo-blur {
+      position: fixed;
+      inset: -28px;
+      width: calc(100% + 56px);
+      height: calc(100% + 56px);
+      object-fit: cover;
+      object-position: center center;
+      filter: blur(26px) brightness(0.68) saturate(1.15);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      z-index: 0;
+      filter: saturate(1.06);
+      pointer-events: none;
+    }
+
+    .bg-overlay-3 {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(36, 14, 32, 0.52) 0%, rgba(92, 24, 64, 0.44) 55%, rgba(24, 18, 40, 0.6) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bg-overlay-5 {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(64, 18, 48, 0.48) 0%, rgba(28, 40, 74, 0.42) 55%, rgba(48, 16, 40, 0.58) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 580px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      line-height: 1.22;
+      padding: 4px 10px;
+      background: linear-gradient(180deg, #b50d5b 0%, #ff5da2 55%, #ffd9ec 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 16px rgba(130, 15, 68, 0.22);
+      -webkit-text-stroke: 0;
+    }
+
+    #screen-1 .script-title {
+      font-size: clamp(3.4rem, 13vw, 5.6rem);
+      margin-bottom: 4px;
+    }
+
+    .screen-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 8.5vw, 3.4rem);
+      line-height: 1.22;
+      padding: 2px 10px;
+      background: linear-gradient(180deg, #b50d5b 0%, #ff6eb0 60%, #ffe6f2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 3px 12px rgba(90, 12, 48, 0.22);
+      -webkit-text-stroke: 0;
+    }
+
+    .body-text {
+      font-size: clamp(1rem, 3.8vw, 1.14rem);
+      font-weight: 300;
+      line-height: 1.88;
+      letter-spacing: 0.15px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.48);
+      max-width: 510px;
+      white-space: pre-line;
+    }
+
+    .seq-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .seq-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seq-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .framed-photo-box {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 10px 10px 22px;
+      border-radius: 18px;
+      box-shadow: 0 14px 32px rgba(72, 20, 56, 0.2);
+      max-width: 280px;
+      width: 78%;
+      flex-shrink: 0;
+    }
+
+    .framed-photo-box img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 12px;
+    }
+
+    #screen-4 .framed-photo-box img {
+      aspect-ratio: 4 / 5;
+      object-position: center 20%;
+    }
+
+    .special-no-message {
+      min-height: 28px;
+      font-size: clamp(0.98rem, 3.7vw, 1.08rem);
+      font-weight: 400;
+      line-height: 1.72;
+      color: #fff5fa;
+      text-shadow: 0 2px 10px rgba(125, 16, 68, 0.35);
+      padding: 0 12px;
+      transition: opacity 0.4s ease;
+    }
+
+    .question-text {
+      font-size: clamp(1.24rem, 4.5vw, 1.48rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.48);
+      margin-top: 2px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .btn-continue,
+    .btn-yes,
+    .btn-no {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.4px;
+      transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+      max-width: 92vw;
+    }
+
+    .btn-continue {
+      margin-top: 12px;
+      padding: 15px 42px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ffffff;
+      background: linear-gradient(135deg, #d61c72 0%, #ff63ab 100%);
+      box-shadow: 0 10px 24px rgba(168, 20, 86, 0.28);
+    }
+
+    .btn-continue:hover,
+    .btn-continue:active {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-yes {
+      padding: var(--yes-pad-y) var(--yes-pad-x);
+      font-size: var(--yes-font);
+      font-weight: 500;
+      color: #ffffff;
+      background: linear-gradient(135deg, #d4186f 0%, #ff5da6 100%);
+      box-shadow: 0 10px 24px rgba(175, 22, 90, 0.32);
+    }
+
+    .btn-yes:hover,
+    .btn-yes:active {
+      box-shadow: 0 14px 30px rgba(175, 22, 90, 0.44);
+    }
+
+    .btn-no {
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #5a2846;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px rgba(60, 20, 45, 0.14);
+      flex-shrink: 0;
+    }
+
+    .btn-no:hover,
+    .btn-no:active {
+      background: #ffffff;
+      transform: scale(0.97);
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 350px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 12px;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(84, 22, 62, 0.2);
+      flex-shrink: 0;
+    }
+
+    .collage-grid img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .collage-grid img.collage-wide {
+      grid-column: 1 / -1;
+      height: 132px;
+    }
+
+    .double-yes-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--big-yes-gap);
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-big-yes {
+      padding: var(--big-yes-pad-y) var(--big-yes-pad-x);
+      font-size: var(--big-yes-font);
+      font-weight: 500;
+      color: #ffffff;
+      background: linear-gradient(135deg, #c91468 0%, #ff5aa5 55%, #ff8cc2 100%);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(170, 18, 86, 0.34);
+      transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease;
+      max-width: 92vw;
+    }
+
+    #screen-7 {
+      background: radial-gradient(circle at 20% 20%, rgba(255, 150, 200, 0.65), transparent 45%),
+                  radial-gradient(circle at 80% 25%, rgba(155, 215, 255, 0.7), transparent 48%),
+                  linear-gradient(155deg, #ff8ec0 0%, #b5e0ff 55%, #f0d4ff 100%);
+      justify-content: flex-start;
+      padding-top: 34px;
+    }
+
+    .light-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseGlow 5s ease-in-out infinite alternate;
+    }
+
+    .glow-pink {
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 77, 158, 0.36);
+      top: 8%;
+      left: -40px;
+    }
+
+    .glow-blue {
+      width: 280px;
+      height: 280px;
+      background: rgba(110, 196, 255, 0.38);
+      bottom: 10%;
+      right: -50px;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(0.92); opacity: 0.75; }
+      to { transform: scale(1.12); opacity: 1; }
+    }
+
+    .lily-stage {
+      position: relative;
+      width: 210px;
+      height: 225px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .lily-svg {
+      width: 195px;
+      height: 220px;
+      overflow: visible;
+    }
+
+    .stem-grow {
+      transform-origin: 100px 190px;
+      transform: scaleY(0.18);
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .leaf-grow {
+      transform-origin: 100px 165px;
+      transform: scale(0.2);
+      opacity: 0.4;
+      transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 1.5s ease 0.3s;
+    }
+
+    .blossom-bloom {
+      transform-origin: 100px 92px;
+      transform: scale(0.12);
+      opacity: 0;
+      transition: transform 2.6s cubic-bezier(0.18, 0.9, 0.32, 1) 0.9s, opacity 1.4s ease 0.9s;
+    }
+
+    #screen-7.active .stem-grow {
+      transform: scaleY(1);
+    }
+
+    #screen-7.active .leaf-grow {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    #screen-7.active .blossom-bloom {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .final-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.9rem, 10vw, 4.2rem);
+      line-height: 1.22;
+      padding: 2px 10px;
+      background: linear-gradient(180deg, #b80d5d 0%, #ff66ac 60%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 16px rgba(110, 12, 58, 0.24);
+      -webkit-text-stroke: 0;
+    }
+
+    .final-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 480px;
+    }
+
+    .final-line {
+      font-size: clamp(1.06rem, 4vw, 1.22rem);
+      font-weight: 400;
+      line-height: 1.78;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(85, 14, 52, 0.25);
+    }
+
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 2px 10px rgba(214, 24, 111, 0.35);
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.9; }
+      100% {
+        transform: translateY(-108dvh) translateX(var(--drift, 24px)) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(108dvh) rotate(540deg);
+        opacity: 0.2;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .screen {
+        padding: 48px 32px;
+      }
+      .framed-photo-box {
+        max-width: 300px;
+      }
+      .collage-grid {
+        max-width: 380px;
+      }
+      .collage-grid img {
+        height: 132px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section id="screen-1" class="screen active">
+    <div class="content-layer">
+      <h1 class="script-title">Sevgili Esengülüm</h1>
+      <p class="body-text">Seni üzdüğümü, yorduğumu biliyorum.
+Geçmişi değiştiremem.
+Ama geleceği şekillendirebiliriz...</p>
+      <button type="button" class="btn-continue" onclick="goToScreen(2)">DEVAM ET</button>
+    </div>
+  </section>
+
+  <section id="screen-2" class="screen">
+    <div class="content-layer">
+      <div class="framed-photo-box">
+        <img src="fotograflar/foto1.jpg" alt="Birlikte fotoğrafımız">
+      </div>
+
+      <div id="s2-lines" class="seq-stack">
+        <p class="body-text seq-line" data-delay="140">Seni seviyorum, seni önemsiyorum.</p>
+        <p class="body-text seq-line" data-delay="560">Artık ben eski ben olmayacağım.</p>
+        <p class="body-text seq-line" data-delay="980">Ve seninle bir hayat istiyorum.</p>
+      </div>
+
+      <div id="s2-special-msg" class="special-no-message"></div>
+
+      <p class="question-text">Barışalım mı?</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
+        <button type="button" class="btn-no" onclick="handleNoClick(2)">HAYIR</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-3" class="screen bg-photo-screen">
+    <img class="bg-photo-blur" src="fotograflar/foto2.jpg" alt="" aria-hidden="true">
+    <img class="bg-photo" src="fotograflar/foto2.jpg" alt="Arka plan fotoğrafı">
+    <div class="bg-overlay-3"></div>
+    <div class="content-layer">
+      <h2 class="screen-heading">Kendimle ilgili bir şeyi fark ettim...</h2>
+      <p class="body-text">Güzelim, ben bazen kavgaları uzatan biriydim. Bir şeyleri çözmeye çalıştığımı sanıyordum ama aslında farkında olmadan işleri daha da zorlaştırıyordum.
+
+Eskiden bunun farkında değildim. Şimdi dönüp baktığımda seni ne kadar yorduğumu ve üzdüğümü görebiliyorum.
+
+Sana kötü sözler söylemek, seni üzmek, kendini kötü hissetmene neden olmak istemiyorum. Ben böyle biri olmak istemiyorum. Bu tarafımı değiştirmek istiyorum. Hem senin için hem de kendim için...
+
+Artık tartışmaları büyüten değil, çözen; kıran değil, anlayan biri olmak istiyorum.</p>
+
+      <p class="question-text">Barışalım mı?</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
+        <button type="button" class="btn-no" onclick="handleNoClick(3)">HAYIR</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-4" class="screen">
+    <div class="content-layer">
+      <h2 class="screen-heading">Birlikte kurduğumuz hayaller...</h2>
+
+      <div class="framed-photo-box">
+        <img src="fotograflar/foto3.jpg" alt="Birlikte hayal kurduğumuz an">
+      </div>
+
+      <p class="body-text">Eskiden biri bana evlilikten bahsettiğinde hep uzaklaşırdım. Özgürlüğümü kaybetmekten korkardım. Hatta evlenmeyi hiç istemezdim.
+
+Ama seninle tanışınca bir şey değişti hayatım. İlk defa biriyle bir ömür geçirebileceğime, onunla bir yuva kurabileceğime bu kadar inandım. Farkında olmadan sana bağlandım, sana alıştım.
+
+Ben dünyayı gezmeyi hep sevdim ama bir gün bütün bu yolları seninle paylaşmayı hayal ettim. Dünyanın binbir manzarasını birlikte görmeyi, bilmediğimiz sokaklarda kaybolmayı, yeni yerler keşfetmeyi... Artık geleceği düşündüğümde o geleceğin içinde hep sen varsın.</p>
+
+      <p class="question-text">Barışalım mı?</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
+        <button type="button" class="btn-no" onclick="handleNoClick(4)">HAYIR</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-5" class="screen bg-photo-screen">
+    <img class="bg-photo-blur" src="fotograflar/foto4.jpg" alt="" aria-hidden="true">
+    <img class="bg-photo" src="fotograflar/foto4.jpg" alt="Ela gözlerin ve gülüşün">
+    <div class="bg-overlay-5"></div>
+    <div class="content-layer">
+      <h2 class="screen-heading">Seninle ilgili en sevdiğim şeyler...</h2>
+      <p class="body-text">O ela gözlerine, güzel gülüşüne bayılıyorum.
+
+Sana her "Aşkım, ne güzelsin" dediğimde verdiğin o tatlı "Aşkım, ne güzeli ya?" cevabını bile çok seviyorum.
+
+Ben senden başkasına aşkım demek istemiyorum. Çünkü biz birlikteyken birbirimizi tamamlıyoruz. Kendimi sana, o güzel duygusal yanıma ait hissediyorum.</p>
+
+      <p class="question-text">Barışalım mı?</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
+        <button type="button" class="btn-no" onclick="handleNoClick(5)">HAYIR</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-6" class="screen">
+    <div class="content-layer">
+      <div class="collage-grid">
+        <img src="fotograflar/foto5.jpg" alt="Anımız 1">
+        <img src="fotograflar/foto6.jpg" alt="Anımız 2">
+        <img class="collage-wide" src="fotograflar/foto7.jpg" alt="Anımız 3">
+      </div>
+
+      <p class="body-text">Ela gözlüm, kalbimdeki yerini biliyorsun...
+Birlikte yeni bir başlangıç yapalım mı?</p>
+
+      <div class="double-yes-row">
+        <button type="button" class="btn-big-yes" onclick="goToScreen(7)">EVET ❤️</button>
+        <button type="button" class="btn-big-yes" onclick="goToScreen(7)">EVET ❤️</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-7" class="screen">
+    <div class="light-glow glow-pink"></div>
+    <div class="light-glow glow-blue"></div>
+
+    <div class="content-layer">
+      <div class="lily-stage" aria-label="Büyüyen beyaz zambak çiçeği">
+        <svg class="lily-svg" viewBox="0 0 200 225">
+          <ellipse cx="100" cy="196" rx="74" ry="16" fill="#6d432b" />
+          <ellipse cx="100" cy="193" rx="66" ry="11" fill="#855337" />
+
+          <g class="stem-grow">
+            <path d="M100 193 Q96 145 100 95" stroke="#3b9e56" stroke-width="6" fill="none" stroke-linecap="round" />
+          </g>
+
+          <g class="leaf-grow">
+            <path d="M98 162 Q58 148 44 166 Q68 176 98 166 Z" fill="#47b365" />
+            <path d="M102 152 Q142 136 156 154 Q132 166 102 156 Z" fill="#3da359" />
+          </g>
+
+          <g class="blossom-bloom">
+            <path d="M100 92 Q68 42 42 64 Q64 96 100 96 Z" fill="#f7f2ff" stroke="#e5d7f5" stroke-width="1.5" />
+            <path d="M100 92 Q132 42 158 64 Q136 96 100 96 Z" fill="#f7f2ff" stroke="#e5d7f5" stroke-width="1.5" />
+            <path d="M100 94 Q54 74 44 102 Q74 114 100 98 Z" fill="#ffffff" stroke="#ede2fa" stroke-width="1.5" />
+            <path d="M100 94 Q146 74 156 102 Q126 114 100 98 Z" fill="#ffffff" stroke="#ede2fa" stroke-width="1.5" />
+            <path d="M100 94 Q82 28 100 18 Q118 28 100 94 Z" fill="#ffffff" stroke="#ede2fa" stroke-width="1.5" />
+            <path d="M100 96 Q74 116 86 134 Q100 116 100 96 Z" fill="#fff8fc" />
+            <path d="M100 96 Q126 116 114 134 Q100 116 100 96 Z" fill="#fff8fc" />
+            <line x1="100" y1="92" x2="86" y2="56" stroke="#e091b5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="86" cy="55" r="3.2" fill="#f5b82e" />
+            <line x1="100" y1="92" x2="114" y2="56" stroke="#e091b5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="114" cy="55" r="3.2" fill="#f5b82e" />
+            <line x1="100" y1="92" x2="100" y2="48" stroke="#e091b5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="100" cy="47" r="3.5" fill="#f5b82e" />
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="final-title">Seni çok seviyorum! ❤️</h1>
+
+      <div class="final-messages">
+        <p class="final-line">Seni seviyorum, seni çok seviyorum.</p>
+        <p class="final-line">Hayatımda sen ol istiyorum, hayatı seninle paylaşmak istiyorum.</p>
+        <p class="body-text">O zaman birlikte yeni bir başlangıç yapalım...
+Daha göreceğimiz çok yer, yaşayacağımız çok güzel anı var.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="fx-layer" class="fx-layer"></div>
+
+  <script>
+    let noCount = 0;
+    let celebrationStarted = false;
+    let isTransitioning = false;
+
+    const specialMessages = [
+      "Sana verdiğim değeri bazen yeterince gösteremedim. Ama sen benim için çok özelsin.",
+      "Keşke kırıldığın anları geri alabilsem. Bundan sonra sözlerimle değil, davranışlarımla göstermek istiyorum.",
+      "Seninle kurduğum hayallerden vazgeçmek istemiyorum. Birlikte daha güzel günlerimiz olsun istiyorum.",
+      "Senden kusursuz bir ilişki istemiyorum. Birbirimizi anlayabildiğimiz, emek verdiğimiz bir ilişki istiyorum."
+    ];
+
+    function growYesButtons() {
+      const mobile = window.innerWidth < 480;
+      const step = noCount;
+
+      const padY = Math.min(14 + step * 5, mobile ? 28 : 34);
+      const padX = Math.min(30 + step * 11, mobile ? 66 : 86);
+      const fontRem = Math.min(1.04 + step * 0.14, mobile ? 1.56 : 1.78);
+
+      const bigPadY = Math.min(16 + step * 5, mobile ? 30 : 36);
+      const bigPadX = Math.min(36 + step * 12, mobile ? 76 : 96);
+      const bigFontRem = Math.min(1.16 + step * 0.15, mobile ? 1.68 : 1.9);
+      const bigGap = Math.min(24 + step * 6, 48);
+
+      const root = document.documentElement.style;
+      root.setProperty("--yes-pad-y", padY + "px");
+      root.setProperty("--yes-pad-x", padX + "px");
+      root.setProperty("--yes-font", fontRem.toFixed(2) + "rem");
+
+      root.setProperty("--big-yes-pad-y", bigPadY + "px");
+      root.setProperty("--big-yes-pad-x", bigPadX + "px");
+      root.setProperty("--big-yes-font", bigFontRem.toFixed(2) + "rem");
+      root.setProperty("--big-yes-gap", bigGap + "px");
+    }
+
+    function animateScreen2Lines() {
+      const lines = document.querySelectorAll("#s2-lines .seq-line");
+      lines.forEach((el) => {
+        el.classList.remove("visible");
+        const delay = Number(el.getAttribute("data-delay") || 0);
+        setTimeout(() => {
+          el.classList.add("visible");
+        }, delay);
+      });
+    }
+
+    function goToScreen(targetNumber) {
+      if (isTransitioning) return;
+      const current = document.querySelector(".screen.active");
+      const next = document.getElementById("screen-" + targetNumber);
+      if (!next || current === next) return;
+
+      isTransitioning = true;
+      if (current) {
+        current.classList.remove("active");
+      }
+
+      setTimeout(() => {
+        next.scrollTop = 0;
+        next.classList.add("active");
+        if (targetNumber === 2) {
+          animateScreen2Lines();
+        }
+        if (targetNumber === 7 && !celebrationStarted) {
+          celebrationStarted = true;
+          startFinalCelebration();
+        }
+        setTimeout(() => {
+          isTransitioning = false;
+        }, 420);
+      }, 280);
+    }
+
+    function handleNoClick(currentScreen) {
+      const msgIndex = noCount % specialMessages.length;
+      noCount += 1;
+      growYesButtons();
+
+      const s2Msg = document.getElementById("s2-special-msg");
+      if (s2Msg) {
+        s2Msg.textContent = specialMessages[msgIndex];
+      }
+
+      if (currentScreen < 6) {
+        goToScreen(currentScreen + 1);
+      }
+    }
+
+    function startFinalCelebration() {
+      const fx = document.getElementById("fx-layer");
+      const colors = ["#ff4d9e", "#82caff", "#ffd447", "#ffffff", "#d896ff"];
+
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.textContent = Math.random() > 0.35 ? "❤️" : "💖";
+        heart.style.left = Math.random() * 94 + "vw";
+        heart.style.fontSize = (18 + Math.random() * 18) + "px";
+        heart.style.setProperty("--drift", ((Math.random() - 0.5) * 80) + "px");
+        const duration = 3.8 + Math.random() * 2.8;
+        heart.style.animationDuration = duration + "s";
+        fx.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000 + 200);
+      }, 340);
+
+      for (let i = 0; i < 42; i++) {
+        setTimeout(() => {
+          const conf = document.createElement("div");
+          conf.className = "confetti-piece";
+          conf.style.left = Math.random() * 100 + "vw";
+          conf.style.backgroundColor = colors[i % colors.length];
+          const duration = 2.6 + Math.random() * 2.2;
+          conf.style.animationDuration = duration + "s";
+          fx.appendChild(conf);
+          setTimeout(() => conf.remove(), duration * 1000 + 200);
+        }, i * 55);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      animateScreen2Lines();
+    });
+  </script>
+</body>
+</html>
