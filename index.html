@@ -30,7 +30,7 @@
       min-height: 100dvh;
       overflow-x: hidden;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       color: #ffffff;
       background: linear-gradient(135deg, #ff7eb3 0%, #9ad0ff 52%, #e8c5ff 100%);
       background-attachment: fixed;
@@ -167,11 +167,11 @@
 
     .body-text {
       font-size: clamp(1rem, 3.8vw, 1.14rem);
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.88;
       letter-spacing: 0.15px;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.48);
+      text-shadow: 0 2px 13px rgba(0, 0, 0, 0.56);
       max-width: 510px;
       white-space: pre-line;
     }
@@ -221,20 +221,20 @@
     .special-no-message {
       min-height: 28px;
       font-size: clamp(0.98rem, 3.7vw, 1.08rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.72;
       color: #fff5fa;
-      text-shadow: 0 2px 10px rgba(125, 16, 68, 0.35);
+      text-shadow: 0 2px 13px rgba(125, 16, 68, 0.44);
       padding: 0 12px;
       transition: opacity 0.4s ease;
     }
 
     .question-text {
       font-size: clamp(1.24rem, 4.5vw, 1.48rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.5;
       color: #ffffff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.48);
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.56);
       margin-top: 2px;
     }
 
@@ -410,6 +410,15 @@
       flex-shrink: 0;
     }
 
+    .lily-caption {
+      font-size: clamp(0.98rem, 3.7vw, 1.08rem);
+      font-weight: 500;
+      color: #ffffff;
+      text-shadow: 0 2px 13px rgba(85, 14, 52, 0.36);
+      margin-top: -10px;
+      letter-spacing: 0.2px;
+    }
+
     .lily-svg {
       width: 195px;
       height: 220px;
@@ -472,10 +481,10 @@
 
     .final-line {
       font-size: clamp(1.06rem, 4vw, 1.22rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.78;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(85, 14, 52, 0.25);
+      text-shadow: 0 2px 13px rgba(85, 14, 52, 0.34);
     }
 
     .fx-layer {
@@ -569,7 +578,7 @@ Ama geleceği şekillendirebiliriz...</p>
 
       <div id="s2-special-msg" class="special-no-message"></div>
 
-      <p class="question-text">Barışalım mı?</p>
+      <p class="question-text">Birlikte olalım mı?</p>
 
       <div class="btn-row">
         <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
@@ -592,7 +601,7 @@ Sana kötü sözler söylemek, seni üzmek, kendini kötü hissetmene neden olma
 
 Artık tartışmaları büyüten değil, çözen; kıran değil, anlayan biri olmak istiyorum.</p>
 
-      <p class="question-text">Barışalım mı?</p>
+      <p class="question-text">Birlikte olalım mı?</p>
 
       <div class="btn-row">
         <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
@@ -611,7 +620,7 @@ Artık tartışmaları büyüten değil, çözen; kıran değil, anlayan biri ol
 
       <p class="body-text">Eskiden evlilikten uzak durur, özgürlüğümü kaybetmekten korkardım. Ama seninle tanışınca bir şey değişti sevgilim. İlk defa biriyle yuva kurabileceğime bu kadar inandım. Sana alıştım, sana bağlandım...</p>
 
-      <p class="question-text">Barışalım mı?</p>
+      <p class="question-text">Birlikte olalım mı?</p>
 
       <div class="btn-row">
         <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
@@ -630,9 +639,9 @@ Artık tartışmaları büyüten değil, çözen; kıran değil, anlayan biri ol
 
 Sana her "Aşkım, ne güzelsin" dediğimde verdiğin o tatlı "Aşkım, ne güzeli ya?" cevabını bile çok seviyorum.
 
-Ben senden başkasına aşkım demek istemiyorum. Çünkü biz birlikteyken birbirimizi tamamlıyoruz. Kendimi sana, o güzel duygusal yanıma ait hissediyorum.</p>
+Ben senden başkasına aşkım demek istemiyorum.</p>
 
-      <p class="question-text">Barışalım mı?</p>
+      <p class="question-text">Birlikte olalım mı?</p>
 
       <div class="btn-row">
         <button type="button" class="btn-yes" onclick="goToScreen(7)">EVET ❤️</button>
@@ -695,6 +704,8 @@ Birlikte yeni bir başlangıç yapalım mı?</p>
           </g>
         </svg>
       </div>
+
+      <p class="lily-caption">en sevdiğin çiçek 🤍</p>
 
       <h1 class="final-title">Seni çok seviyorum! ❤️</h1>
 
